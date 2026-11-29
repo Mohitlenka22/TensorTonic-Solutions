@@ -4,9 +4,10 @@ __global__ void matrix_add_kernel(const float* A, const float* B, float* C, int 
     // Write the float32 result into C; this kernel returns no value.
     int rowIdx = blockIdx.y * blockDim.y + threadIdx.y; 
     int colIdx = blockIdx.x * blockDim.x + threadIdx.x;
-
-    C[rowIdx * N + colIdx] = A[rowIdx * N + colIdx] + B[rowIdx * N + colIdx];
-    
+    if (rowIdx < M && colIdx < N) {
+        int idx = rowIdx * N + colIdx;
+        C[idx] = A[idx] + B[idx];
+    }
 }
 
 extern "C" void solve(const float* A, const float* B, float* C, int M, int N) {
