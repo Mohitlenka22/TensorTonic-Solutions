@@ -9,7 +9,6 @@ def matrix_transpose(A: list) -> np.ndarray:
     A_T = np.zeros((m, n))
 
     for i in range(n):
-        for j in range(m):
-            A_T[j, i] = A[i][j]
+        A_T[:, i] = A[i]
 
     return A_T
